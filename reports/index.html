@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Real-Time Medical Telemetry & Dynamic Claims Engine - Medical Telemetry & Claims Engine</title>
+<style>
+ body { margin:0; font-family: Inter, 'Segoe UI', Arial, sans-serif; background:#F5F7FA; color:#1F2933; }
+ nav { background:#1F2933; padding:0 32px; display:flex; gap:4px; flex-wrap:wrap; }
+ nav a { color:#C9D1D9; text-decoration:none; padding:14px 14px; font-size:14px; border-bottom:3px solid transparent; }
+ nav a:hover { color:white; }
+ nav a.on { color:white; border-bottom-color:#2E6FBA; font-weight:600; }
+ header { padding:24px 32px 4px; }
+ h1 { margin:0; font-size:24px; }
+ .sub { color:#616E7C; margin-top:6px; font-size:14px; max-width:980px; }
+ .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; padding:16px 32px; }
+ .kpi { background:white; border:1px solid #E4E7EB; border-radius:10px; padding:14px 16px; }
+ .kpi .v { font-size:24px; font-weight:700; }
+ .kpi .l { color:#616E7C; font-size:13px; margin-top:2px; }
+ .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(460px,1fr)); gap:16px; padding:8px 32px 24px; }
+ .card { background:white; border:1px solid #E4E7EB; border-radius:10px; padding:8px 12px; min-width:0; overflow:hidden; }
+ .links { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; padding:8px 32px 24px; }
+ .links a { background:white; border:1px solid #E4E7EB; border-radius:10px; padding:18px; text-decoration:none; color:#1F2933; }
+ .links a:hover { border-color:#2E6FBA; }
+ .links h3 { margin:0 0 6px; font-size:16px; }
+ .links .big { font-size:22px; font-weight:700; margin:8px 0 4px; }
+ .links p { margin:0; color:#616E7C; font-size:13px; }
+ .flow { margin:0 32px 8px; background:white; border:1px solid #E4E7EB; border-radius:10px; padding:14px 16px;
+          font-family: Consolas, monospace; font-size:13px; color:#1F2933; white-space:pre; overflow-x:auto; }
+ footer { color:#616E7C; font-size:12px; padding:0 32px 32px; }
+</style></head><body>
+<nav><a class="on" href="index.html">Overview</a><a class="" href="quality.html">Device Quality</a><a class="" href="claims.html">Claims</a><a class="" href="finance.html">Finance</a><a class="" href="pipeline.html">Pipeline Health</a></nav>
+<header><h1>Real-Time Medical Telemetry & Dynamic Claims Engine</h1><div class="sub">A recall story from three companies: an insulin-pump maker, its factory, and a health insurer. Pick a dashboard below.</div></header>
+<section class="kpis"><div class="kpi"><div class="v">30,307</div><div class="l">readings ingested</div></div><div class="kpi"><div class="v">2,000</div><div class="l">pumps monitored</div></div><div class="kpi"><div class="v">1</div><div class="l">defective lot</div></div><div class="kpi"><div class="v">266</div><div class="l">claims adjudicated</div></div><div class="kpi"><div class="v">$1.11M</div><div class="l">total loss reserve</div></div><div class="kpi"><div class="v">$229K</div><div class="l">net exposure after recovery</div></div></section>
+<div class="flow">2,000 insulin pumps ─► Kinesis ─► S3 raw zone ─► BRONZE ─► SILVER ─► GOLD
+                                                     (raw)   (deduped,   ├─ lot_health
+factory lots + insurance policies ──────────────────────────► joined,    ├─ claims  (MERGE)
+claim files (837-style batches) ──────────────────────────────► no PHI)  └─ loss_reserve</div><section class="links"><a href="quality.html"><h3>Device Quality →</h3><div class="big">1 defective lot</div><p>LOT-1005 · Northwind Cells batteries</p></a><a href="claims.html"><h3>Claims →</h3><div class="big">266 claims</div><p>86% auto-approved · $677K to pay</p></a><a href="finance.html"><h3>Finance →</h3><div class="big">$1.11M</div><p>total reserve · $229K net after recovery</p></a><a href="pipeline.html"><h3>Pipeline Health →</h3><div class="big">30,000 clean readings</div><p>307 duplicates removed · 593 late readings kept</p></a></section>
+<section class="grid"></section>
+<footer>Real-Time Medical Telemetry &amp; Dynamic Claims Engine · all data simulated ·
+patient identifiers tokenized (keyed SHA-256) before Silver · built 2026-12-09 01:18 UTC</footer>
+<script>window.addEventListener("load", () => document.querySelectorAll(".plotly-graph-div")
+  .forEach(el => Plotly.Plots.resize(el)));</script>
+</body></html>

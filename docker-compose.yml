@@ -1,0 +1,28 @@
+services:
+  localstack:
+    image: localstack/localstack:4.12
+    container_name: localstack
+    ports:
+      - "4566:4566"
+    environment:
+      - SERVICES=kinesis,s3
+
+  spark:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.spark
+    container_name: spark
+    working_dir: /app
+    volumes:
+      - ./:/app
+    ports:
+      - "4040:4040"
+    environment:
+      - AWS_ENDPOINT_URL=http://localstack:4566
+      - AWS_ACCESS_KEY_ID=test
+      - AWS_SECRET_ACCESS_KEY=test
+      - AWS_DEFAULT_REGION=us-east-1
+      - PII_HASH_KEY=${PII_HASH_KEY:-local-dev-pepper-change-me}
+    depends_on:
+      - localstack
+    command: sleep infinity

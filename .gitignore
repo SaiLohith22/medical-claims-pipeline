@@ -1,0 +1,5 @@
+data/
+.ivy2/
+__pycache__/
+*.pycspark-warehouse/
+.pytest_cache/
