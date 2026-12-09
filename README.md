@@ -6,7 +6,7 @@ Streaming, Spark SQL, Delta Lake, AWS Kinesis and S3** (emulated locally with Lo
 
 **Live dashboards:** https://sailohith22.github.io/medical-claims-pipeline/reports/index.html
 
-![Device Quality dashboard](docs/images/device_quality.png)
+![Device Quality dashboard](docs/images/quality.jpg)
 
 ---
 
@@ -115,17 +115,30 @@ flowchart LR
 
 ## Dashboards
 
-Five pages, one per audience, all reading the same Gold tables:
+Five pages, one per audience, all reading the same Gold tables. Click a name to open the live page.
 
 | Page | Audience | Shows |
 |---|---|---|
-| Overview | everyone | headline KPIs, pipeline flow, links |
-| Device Quality | manufacturer quality team | overheat share by lot, temperature and dose curves, root cause by supplier |
-| Claims | insurer claims team | decisions and reasons, claims by type, billed vs paid, defect-related dollars |
-| Finance | insurer finance | reserve waterfall, reserve by lot, recovery what-if, IBNR basis |
-| Pipeline Health | data engineering | records per layer, ingestion volume, late-upload histogram, Delta versions |
+| [Overview](https://sailohith22.github.io/medical-claims-pipeline/reports/index.html) | everyone | headline KPIs, pipeline flow, links |
+| [Device Quality](https://sailohith22.github.io/medical-claims-pipeline/reports/quality.html) | manufacturer quality team | overheat share by lot, temperature and dose curves, root cause by supplier |
+| [Claims](https://sailohith22.github.io/medical-claims-pipeline/reports/claims.html) | insurer claims team | decisions and reasons, claims by type, billed vs paid, defect-related dollars |
+| [Finance](https://sailohith22.github.io/medical-claims-pipeline/reports/finance.html) | insurer finance | reserve waterfall, reserve by lot, recovery what-if, IBNR basis |
+| [Pipeline Health](https://sailohith22.github.io/medical-claims-pipeline/reports/pipeline.html) | data engineering | records per layer, ingestion volume, late-upload histogram, Delta versions |
 
-![Finance dashboard](docs/images/finance.png)
+### Overview
+![Overview dashboard](docs/images/overview.jpg)
+
+### Device Quality
+![Device Quality dashboard](docs/images/quality.jpg)
+
+### Claims
+![Claims dashboard](docs/images/claims.jpg)
+
+### Finance
+![Finance dashboard](docs/images/finance.jpg)
+
+### Pipeline Health
+![Pipeline Health dashboard](docs/images/pipeline.jpg)
 
 ---
 
